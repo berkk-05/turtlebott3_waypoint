@@ -14,7 +14,6 @@ def move_to_goal(x, y, w):
     goal.target_pose.header.frame_id = "map"
     goal.target_pose.header.stamp = rospy.Time.now()
     
-    # Hedefin X ve Y koordinatları
     goal.target_pose.pose.position.x = x
     goal.target_pose.pose.position.y = y
     goal.target_pose.pose.orientation.w = w
@@ -38,7 +37,7 @@ if __name__ == '__main__':
             (0.5, 0.5, 1.0),  # 2. Nokta
             (1.5, 0.0, 1.0),  # 3. Nokta
             (0.5, -0.5, 1.0), # 4. Nokta
-            (-0.5, 0.0, 1.0)   # 5. Nokta (Başlangıca dönüş)
+            (-0.5, 0.0, 1.0)  # 5. Nokta 
         ]
         
         for idx, point in enumerate(waypoints):
@@ -48,7 +47,7 @@ if __name__ == '__main__':
             
             if result:
                 rospy.loginfo("{}. Noktaya başarıyla ulaşıldı!\n".format(idx+1))
-                rospy.sleep(1) # Diğer hedefe geçmeden önce 1 saniye bekle
+                rospy.sleep(1)
                 
     except rospy.ROSInterruptException:
         rospy.loginfo("Navigasyon testi iptal edildi.")
