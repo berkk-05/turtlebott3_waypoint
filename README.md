@@ -16,16 +16,16 @@ sudo apt-get install ros-noetic-slam-gmapping ros-noetic-map-server
 1. ROS çalışma alanınızın src dizinine gidin ve repoyu klonlayın:
 
 cd ~/catkin_ws/src
-git clone https://github.com/[Senin_Kullanici_Adin]/[Repo_Adin].git
+git clone https://github.com/[Senin_Kullanici_Adin]/turtlebott3_waypoint.git
 
-
-2. Çalışma alanınızı derleyin ve Python betiğine çalıştırma izni verin:
+2. İndirilen repo içindeki paketin doğru yerleştiğinden emin olun (paket adı my_pkg olmalıdır). Çalışma alanınızı derleyin ve Python betiğine çalıştırma izni verin:
 
 cd ~/catkin_ws
 catkin_make
 source devel/setup.bash
-chmod +x ~/catkin_ws/src/[Repo_Adin]/scripts/bes_noktaya_git.py
+chmod +x ~/catkin_ws/src/turtlebott3_waypoint/my_pkg/scripts/bes_noktaya_git.py
 
+*(Not: Eğer Python betiğiniz my_pkg dizini içindeyse komut bu şekildedir. Farklı bir klasördeyse yolu ona göre düzenleyin.)*
 
 ---
 
@@ -40,18 +40,15 @@ Yeni bir terminalde Gazebo ortamını ve robotu başlatın.
 
 roslaunch turtlebot3_gazebo turtlebot3_world.launch
 
-
 **2. SLAM (Haritalama) Düğümünü Başlatın:**
 Yeni bir terminalde haritalama algoritmasını başlatın (RViz açılacaktır).
 
 roslaunch turtlebot3_slam turtlebot3_slam.launch slam_methods:=gmapping
 
-
 **3. Robotu Sürerek Haritayı Çıkarın:**
 Yeni bir terminalde klavye kontrol düğümünü açın. W, A, S, D, X tuşları ile robotu gezdirerek RViz üzerinde haritanın tamamen siyah/beyaz (net) olarak oluşmasını sağlayın.
 
 roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
-
 
 **4. Haritayı Kaydedin:**
 Harita istediğiniz detaya ulaştığında, kaydetmek için yeni bir terminalde şu komutu çalıştırın (Haritanız ana dizine haritam.yaml ve haritam.pgm olarak kaydedilecektir):
@@ -72,10 +69,9 @@ roslaunch turtlebot3_navigation turtlebot3_navigation.launch map_file:=$HOME/har
 *(ÖNEMLİ: RViz açıldığında üst menüden "2D Pose Estimate" aracını kullanarak robotun haritadaki başlangıç konumunu ve yönünü doğru bir şekilde ayarlayın.)*
 
 **2. Waypoint (5 Nokta) Betiğini Çalıştırın:**
-Robotun belirlediğimiz 5 noktaya sırasıyla gitmesi için yazdığımız ROS düğümünü başlatın:
+Robotun belirlediğimiz 5 noktaya sırasıyla gitmesi için yazdığımız ROS düğümünü (my_pkg paketinden) başlatın:
 
-rosrun [Repo_Adin] bes_noktaya_git.py
-
+rosrun my_pkg bes_noktaya_git.py
 
 ---
 
