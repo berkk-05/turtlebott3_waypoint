@@ -25,7 +25,7 @@ git clone [https://github.com/](https://github.com/)[Senin_Kullanici_Adin]/turtl
 cd ~/catkin_ws
 catkin_make
 source devel/setup.bash
-chmod +x ~/catkin_ws/src/turtlebott3_waypoint/my_pkg/scripts/bes_noktaya_git.py
+chmod +x ~/catkin_ws/src/my_pkg/src/koordinat.py
 ```
 *(Not: Eğer Python betiğiniz my_pkg dizini içindeyse komut bu şekildedir. Farklı bir klasördeyse yolu ona göre düzenleyin.)*
 
@@ -77,13 +77,7 @@ roslaunch turtlebot3_navigation turtlebot3_navigation.launch map_file:=$HOME/har
 Robotun belirlediğimiz 5 noktaya sırasıyla gitmesi için yazdığımız ROS düğümünü (`my_pkg` paketinden) başlatın:
 
 ```bash
-rosrun my_pkg bes_noktaya_git.py
+rosrun my_pkg koordinat.py
 ```
 
 ---
-
-## 💡 Sorun Giderme (Troubleshooting)
-
-* **Robot "DWA planner failed to produce path" hatası veriyor:** Hedef koordinatları haritada bir engele veya engelin "Inflation Layer" (kabarık güvenlik çemberi) alanına denk gelmiş olabilir. Güvenli noktalara gitmeyi deneyin.
-* **Robot olduğu yerde dönüp duruyor (Mala Bağlıyor):** Hedef toleransı çok dar olabilir. `turtlebot3_navigation/param/dwa_local_planner_params.yaml` dosyasından `xy_goal_tolerance` değerini (örn: 0.15) ve `yaw_goal_tolerance` değerini (örn: 0.25) artırarak hassasiyeti esnetebilirsiniz.
-```
