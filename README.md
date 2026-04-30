@@ -15,7 +15,7 @@ sudo apt-get install ros-noetic-slam-gmapping ros-noetic-map-server
 
 1. ROS çalışma alanınızın src dizinine gidin ve repoyu klonlayın:
 
-cd ~/catkin_ws/src
+'''cd ~/catkin_ws/src'''
 git clone https://github.com/[Senin_Kullanici_Adin]/turtlebott3_waypoint.git
 
 2. İndirilen repo içindeki paketin doğru yerleştiğinden emin olun (paket adı my_pkg olmalıdır). Çalışma alanınızı derleyin ve Python betiğine çalıştırma izni verin:
